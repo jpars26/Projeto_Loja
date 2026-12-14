@@ -49,7 +49,7 @@ describe("CollectionsHub", () => {
 
   test("Imagens têm texto alternativo descritivo", () => {
     renderHub();
-    expect(screen.getByAltText("Vestido de noiva da coleção Alvor, Iara Noivas")).toBeInTheDocument();
+    expect(screen.getByAltText("Vestido de noiva estilo princesa, Iara Noivas")).toBeInTheDocument();
     expect(screen.getByAltText("Ternos Iara Noivas — fotos em breve")).toBeInTheDocument();
     expect(
       screen.getByAltText("Vestido de festa azul-marinho estilo princesa, Iara Noivas")

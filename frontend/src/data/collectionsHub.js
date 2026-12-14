@@ -4,7 +4,7 @@
 // Trocar `image`/`imageAlt` aqui quando houver fotos reais — hoje "ternos"
 // usa o mesmo placeholder do catálogo (ver data/catalog/ternos.js), pois
 // ainda não existem fotos reais de ternos.
-import imgNoivas from "../assets/images/ImagensVestidos/Alvor/imagem_5.webp";
+import imgNoivas from "../assets/images/ImagensVestidos/Noivas/noiva-01.webp";
 import imgTernos from "../assets/images/placeholders/foto-em-breve.svg";
 import imgFesta from "../assets/images/MadrinhaOtimizada/azul-marinho_princesa_longo_v.webp";
 
@@ -15,7 +15,7 @@ const collectionsHub = [
     description: "Para o seu grande dia.",
     ctaLabel: "Conheça a coleção →",
     image: imgNoivas,
-    imageAlt: "Vestido de noiva da coleção Alvor, Iara Noivas",
+    imageAlt: "Vestido de noiva estilo princesa, Iara Noivas",
   },
   {
     slug: "ternos",

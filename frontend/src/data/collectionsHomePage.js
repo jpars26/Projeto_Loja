@@ -1,60 +1,58 @@
-import img_1_assets_images_ImagensVestidos_Alvor_imagem_5 from "../assets/images/ImagensVestidos/Alvor/imagem_5.webp";
-import img_2_assets_images_ImagensVestidos_Jardim_Premium_imagem_22 from "../assets/images/ImagensVestidos/Jardim-Premium/imagem_22.webp";
-import img_3_assets_images_ImagensVestidos_Jardim_Secreto_jardimsec from "../assets/images/ImagensVestidos/Jardim-Secreto/jardimsecreto_18.webp";
-import img_4_assets_images_ImagensVestidos_Betola_betola_2 from "../assets/images/ImagensVestidos/Betola/betola_2.webp";
-import img_5_assets_images_ImagensVestidos_Enlace_enlace_9 from "../assets/images/ImagensVestidos/Enlace/enlace_9.webp";
-import img_6_assets_images_ImagensVestidos_Vitoria_vitoria_11 from "../assets/images/ImagensVestidos/Vitoria/vitoria_11.webp";
-import img_7_assets_images_ImagensVestidos_Origem_origem_1 from "../assets/images/ImagensVestidos/Origem/origem_1.webp";
-import img_8_assets_images_ImagensVestidos_Tuti_Sposa_imagem_26 from "../assets/images/ImagensVestidos/Tuti Sposa/imagem_26.webp";
-import img_9_assets_images_ImagensVestidos_Nova_Noiva_imagem_25 from "../assets/images/ImagensVestidos/Nova Noiva/imagem_25.webp";
+import img_noiva_01 from "../assets/images/ImagensVestidos/Noivas/noiva-01.webp";
+import img_noiva_03 from "../assets/images/ImagensVestidos/Noivas/noiva-03.webp";
+import img_noiva_08 from "../assets/images/ImagensVestidos/Noivas/noiva-08.webp";
+import img_noiva_11 from "../assets/images/ImagensVestidos/Noivas/noiva-11.webp";
+import img_noiva_18 from "../assets/images/ImagensVestidos/Noivas/noiva-18.webp";
+import img_noiva_20 from "../assets/images/ImagensVestidos/Noivas/noiva-20.webp";
+import img_noiva_35 from "../assets/images/ImagensVestidos/Noivas/noiva-35.webp";
+import img_noiva_40 from "../assets/images/ImagensVestidos/Noivas/noiva-40.webp";
+import img_noiva_57 from "../assets/images/ImagensVestidos/Noivas/noiva-57.webp";
 
 const collectionsHomePage = [
     {
         id: 1,
-        name: "Coleção Alvor",
-        image: img_1_assets_images_ImagensVestidos_Alvor_imagem_5,
+        name: "Modelo 01",
+        image: img_noiva_01,
     },
     {
         id: 2,
-        name: "Coleção Jardim Secreto Premium",
-        image: img_2_assets_images_ImagensVestidos_Jardim_Premium_imagem_22
+        name: "Modelo 03",
+        image: img_noiva_03,
     },
     {
         id: 3,
-        name: "Coleção Jardim Secreto",
-        image: img_3_assets_images_ImagensVestidos_Jardim_Secreto_jardimsec,
+        name: "Modelo 08",
+        image: img_noiva_08,
     },
     {
         id: 4,
-        name: "Coleção Betola",
-        image:  img_4_assets_images_ImagensVestidos_Betola_betola_2,
+        name: "Modelo 11",
+        image: img_noiva_11,
     },
     {
         id: 5,
-        name: "Coleção Enlace",
-        image: img_5_assets_images_ImagensVestidos_Enlace_enlace_9,
+        name: "Modelo 18 - Vento",
+        image: img_noiva_18,
     },
     {
         id: 6,
-        name: "Coleção Vitória",
-        image: img_6_assets_images_ImagensVestidos_Vitoria_vitoria_11,
+        name: "Modelo 20",
+        image: img_noiva_20,
     },
     {
         id: 7,
-        name: "Coleção Origem",
-        image: img_7_assets_images_ImagensVestidos_Origem_origem_1,
+        name: "Modelo 35",
+        image: img_noiva_35,
+    },
+    {
+        id: 8,
+        name: "Modelo 40",
+        image: img_noiva_40,
     },
     {
         id: 9,
-        name: "Coleção Tutti Sposa",
-        image:
-            img_8_assets_images_ImagensVestidos_Tuti_Sposa_imagem_26,
-    },
-    {
-        id: 10,
-        name: "Coleção Nova Noiva",
-        image:
-            img_9_assets_images_ImagensVestidos_Nova_Noiva_imagem_25,
+        name: "Modelo 57 - Lisianto",
+        image: img_noiva_57,
     },
 ];
 
