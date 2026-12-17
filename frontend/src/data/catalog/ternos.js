@@ -18,6 +18,7 @@ const ternos = [
     products: [
       {
         id: "ternos-classico-p1",
+        code: "T0001",
         name: "Terno Slim Azul-Marinho",
         image: placeholder,
         model: "terno",
@@ -25,6 +26,7 @@ const ternos = [
       },
       {
         id: "ternos-classico-p2",
+        code: "T0002",
         name: "Terno Risca de Giz Cinza",
         image: placeholder,
         model: "terno",
@@ -32,6 +34,7 @@ const ternos = [
       },
       {
         id: "ternos-classico-p3",
+        code: "T0003",
         name: "Terno Preto Cerimônia",
         image: placeholder,
         model: "terno",

@@ -2,6 +2,8 @@ import {
   computeAvailableFilterOptions,
   filterProductsByAttributes,
   parseFilterParam,
+  normalizeCodeQuery,
+  matchesCode,
 } from "../utils/productFilters";
 
 const products = [
@@ -60,5 +62,34 @@ describe("parseFilterParam", () => {
   test("null ou string vazia viram array vazio", () => {
     expect(parseFilterParam(null)).toEqual([]);
     expect(parseFilterParam("")).toEqual([]);
+  });
+});
+
+describe("filtro por código", () => {
+  const coded = [
+    { id: "a", code: "F0065", color: "verde", model: "princesa" },
+    { id: "b", code: "F0143", color: "azul", model: "sereia" },
+    { id: "c", code: "N0065", color: "branco", model: "sereia" },
+  ];
+
+  test("normalizeCodeQuery limpa acentos, espaços e o prefixo 'Cód.'", () => {
+    expect(normalizeCodeQuery("  cód. f0065 ")).toBe("F0065");
+    expect(normalizeCodeQuery("")).toBe("");
+  });
+
+  test("encontra pelo código completo, sem zeros ou só pelo número", () => {
+    expect(filterProductsByAttributes(coded, { code: "F0065" }).map((p) => p.id)).toEqual(["a"]);
+    expect(filterProductsByAttributes(coded, { code: "f65" }).map((p) => p.id)).toEqual(["a"]);
+    expect(filterProductsByAttributes(coded, { code: "65" }).map((p) => p.id)).toEqual(["a", "c"]);
+    expect(filterProductsByAttributes(coded, { code: "N" }).map((p) => p.id)).toEqual(["c"]);
+  });
+
+  test("código vazio não filtra e produto sem código não aparece numa busca", () => {
+    expect(filterProductsByAttributes(products, { code: "" })).toHaveLength(products.length);
+    expect(matchesCode(undefined, "F0001")).toBe(false);
+  });
+
+  test("combina código com cor", () => {
+    expect(filterProductsByAttributes(coded, { code: "65", colors: ["branco"] }).map((p) => p.id)).toEqual(["c"]);
   });
 });

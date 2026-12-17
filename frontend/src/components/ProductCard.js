@@ -4,7 +4,7 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 import { FaHeart, FaShareAlt, FaWhatsapp, FaThumbsUp } from "react-icons/fa";
 import { useMoodboard } from "../context/MoodboardContext";
 import { shareCurrentPage } from "../utils/shareCurrentPage";
-import { shareSingleDress } from "../utils/shareSingleDress";
+import { buildDressShareUrl, shareSingleDress } from "../utils/shareSingleDress";
 import FabricTag from "./FabricTag";
 
 const ProductCard = ({ product }) => {
@@ -67,6 +67,12 @@ const ProductCard = ({ product }) => {
         <FabricTag>{product.name}</FabricTag>
       </div>
 
+      {product.code && (
+        <p className="mt-1 font-label text-xs uppercase tracking-wide text-ink/60">
+          Cód. {product.code}
+        </p>
+      )}
+
       <div className="mt-3 flex justify-center gap-3">
         <button
           className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:border-accent hover:text-accent"
@@ -80,7 +86,7 @@ const ProductCard = ({ product }) => {
           className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-[#25D366] transition-colors hover:border-[#25D366]"
           onClick={(event) => {
             event.stopPropagation();
-            shareSingleDress(product.name);
+            shareSingleDress(product.name, product.code);
           }}
           aria-label="Compartilhar no WhatsApp"
         >
@@ -91,7 +97,7 @@ const ProductCard = ({ product }) => {
           className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:border-accent hover:text-accent"
           onClick={(event) => {
             event.stopPropagation();
-            shareCurrentPage();
+            shareCurrentPage(buildDressShareUrl(product.code));
           }}
           aria-label="Compartilhar"
         >

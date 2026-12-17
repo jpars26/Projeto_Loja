@@ -47,6 +47,7 @@ const CollectionsPage = ({ category }) => {
 
   const selectedColors = useMemo(() => parseFilterParam(searchParams.get("cor")), [searchParams]);
   const selectedModels = useMemo(() => parseFilterParam(searchParams.get("modelo")), [searchParams]);
+  const codeQuery = searchParams.get("codigo") ?? "";
 
   const categoryProducts = useMemo(
     () => (category ? flattenCategoryProducts(catalog, category) : []),
@@ -54,11 +55,12 @@ const CollectionsPage = ({ category }) => {
   );
   const filterOptions = useMemo(() => computeAvailableFilterOptions(categoryProducts), [categoryProducts]);
   const filteredProducts = useMemo(
-    () => filterProductsByAttributes(categoryProducts, { colors: selectedColors, models: selectedModels }),
-    [categoryProducts, selectedColors, selectedModels]
+    () => filterProductsByAttributes(categoryProducts, { colors: selectedColors, models: selectedModels, code: codeQuery }),
+    [categoryProducts, selectedColors, selectedModels, codeQuery]
   );
 
-  const hasActiveFilter = selectedColors.length > 0 || selectedModels.length > 0;
+  const hasActiveFilter =
+    selectedColors.length > 0 || selectedModels.length > 0 || codeQuery.trim() !== "";
 
   const toggleParam = (paramName, value, selectedValues) => {
     const next = selectedValues.includes(value)
@@ -70,6 +72,16 @@ const CollectionsPage = ({ category }) => {
       nextParams.set(paramName, next.join(","));
     } else {
       nextParams.delete(paramName);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleCodeChange = (value) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (value.trim()) {
+      nextParams.set("codigo", value);
+    } else {
+      nextParams.delete("codigo");
     }
     setSearchParams(nextParams, { replace: true });
   };
@@ -139,6 +151,8 @@ const CollectionsPage = ({ category }) => {
         onToggleColor={(color) => toggleParam("cor", color, selectedColors)}
         onToggleModel={(model) => toggleParam("modelo", model, selectedModels)}
         onClear={handleClearFilters}
+        codeValue={codeQuery}
+        onCodeChange={categoryProducts.some((product) => product.code) ? handleCodeChange : undefined}
       />
 
       <FilteredProductGrid

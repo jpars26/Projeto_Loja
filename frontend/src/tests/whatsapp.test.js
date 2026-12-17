@@ -28,6 +28,22 @@ describe("whatsapp utils", () => {
     expect(message).toContain("https://loja.com/collections/x");
   });
 
+  test("mensagens incluem o código do vestido quando existir", () => {
+    expect(getSingleDressMessage("Modernice", "https://loja.com", "F0001")).toContain("Modernice (Cód. F0001)");
+    expect(getSingleDressMessage("Modernice", "https://loja.com")).not.toContain("Cód.");
+    const fav = getFavoritesMessage([{ name: "Modernice", code: "N0001" }, { name: "Clássico" }]);
+    expect(fav).toContain("- Modernice (Cód. N0001)");
+    expect(fav).toContain("- Clássico\n");
+  });
+
+  test("todos os produtos do catálogo têm código único", () => {
+    const catalog = require("../data/catalog").default;
+    const products = catalog.flatMap((col) => col.products);
+    const codes = products.map((p) => p.code);
+    expect(codes.every(Boolean)).toBe(true);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
   test("STORE_PHONE_NUMBER é o número único da loja", () => {
     expect(STORE_PHONE_NUMBER).toBe("5535998127656");
   });

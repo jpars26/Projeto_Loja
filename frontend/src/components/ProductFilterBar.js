@@ -40,6 +40,7 @@ const COLOR_HEX = {
   "verde-oliva-claro": "#8B9B5E",
   "verde-petroleo": "#1F5C58",
   "verde-tiffany": "#81D8CF",
+  "verde-agua": "#8FC1B5",
 };
 
 const displayLabel = (slug) => slug.charAt(0).toUpperCase() + slug.slice(1);
@@ -52,9 +53,13 @@ const ProductFilterBar = ({
   onToggleColor,
   onToggleModel,
   onClear,
+  codeValue = "",
+  onCodeChange,
 }) => {
-  const hasAnyOption = colorOptions.length > 0 || modelOptions.length > 0;
-  const hasActiveFilter = selectedColors.length > 0 || selectedModels.length > 0;
+  const hasCodeSearch = typeof onCodeChange === "function";
+  const hasAnyOption = colorOptions.length > 0 || modelOptions.length > 0 || hasCodeSearch;
+  const hasActiveFilter =
+    selectedColors.length > 0 || selectedModels.length > 0 || codeValue.trim() !== "";
 
   if (!hasAnyOption) {
     return (
@@ -104,6 +109,21 @@ const ProductFilterBar = ({
             </button>
           ))}
         </div>
+      )}
+
+      {hasCodeSearch && (
+        <label className="flex items-center gap-2">
+          <span className="font-label text-xs uppercase tracking-wide text-ink/70">Código</span>
+          <input
+            type="search"
+            value={codeValue}
+            onChange={(event) => onCodeChange(event.target.value)}
+            placeholder="Ex.: F0065"
+            aria-label="Filtrar por código do vestido"
+            autoComplete="off"
+            className="w-28 border border-hairline bg-surface px-2 py-1 font-label text-xs uppercase tracking-wide text-ink placeholder:normal-case placeholder:text-ink/40 focus:border-accent focus:outline-none"
+          />
+        </label>
       )}
 
       {hasActiveFilter && (

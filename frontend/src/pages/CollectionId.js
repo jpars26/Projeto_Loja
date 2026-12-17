@@ -23,7 +23,9 @@ const Collection_ID = () => {
 
   const selectedColors = useMemo(() => parseFilterParam(searchParams.get("cor")), [searchParams]);
   const selectedModels = useMemo(() => parseFilterParam(searchParams.get("modelo")), [searchParams]);
-  const hasActiveFilter = selectedColors.length > 0 || selectedModels.length > 0;
+  const codeQuery = searchParams.get("codigo") ?? "";
+  const hasActiveFilter =
+    selectedColors.length > 0 || selectedModels.length > 0 || codeQuery.trim() !== "";
 
   const collectionProducts = collection?.products ?? [];
   const filterOptions = useMemo(
@@ -31,8 +33,8 @@ const Collection_ID = () => {
     [collectionProducts]
   );
   const filteredProducts = useMemo(
-    () => filterProductsByAttributes(collectionProducts, { colors: selectedColors, models: selectedModels }),
-    [collectionProducts, selectedColors, selectedModels]
+    () => filterProductsByAttributes(collectionProducts, { colors: selectedColors, models: selectedModels, code: codeQuery }),
+    [collectionProducts, selectedColors, selectedModels, codeQuery]
   );
 
   const toggleParam = (paramName, value, selectedValues) => {
@@ -45,6 +47,16 @@ const Collection_ID = () => {
       nextParams.set(paramName, next.join(","));
     } else {
       nextParams.delete(paramName);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const handleCodeChange = (value) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (value.trim()) {
+      nextParams.set("codigo", value);
+    } else {
+      nextParams.delete("codigo");
     }
     setSearchParams(nextParams, { replace: true });
   };
@@ -83,6 +95,8 @@ const Collection_ID = () => {
         onToggleColor={(color) => toggleParam("cor", color, selectedColors)}
         onToggleModel={(model) => toggleParam("modelo", model, selectedModels)}
         onClear={handleClearFilters}
+        codeValue={codeQuery}
+        onCodeChange={collectionProducts.some((product) => product.code) ? handleCodeChange : undefined}
       />
 
       {hasActiveFilter ? (

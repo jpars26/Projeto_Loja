@@ -8,12 +8,12 @@ export const getDefaultMessage = () =>
   "Olá! Estou navegando no site da Iara Noivas e gostaria de mais informações sobre os vestidos.";
 
 export const getFavoritesMessage = (moodboardItems) => {
-  const dressNames = moodboardItems.map((item) => `- ${item.name}`).join("\n");
+  const dressNames = moodboardItems.map((item) => `- ${item.name}${item.code ? ` (Cód. ${item.code})` : ""}`).join("\n");
   return `Olá, gostaria de mais informações sobre esses vestidos que mais gostei:\n\n${dressNames}\n\nAguardo seu retorno!`;
 };
 
-export const getSingleDressMessage = (dressName, pageUrl) =>
-  `Olá! Estou navegando no site da Iara Noivas e gostaria de mais informações sobre esse vestido: ${dressName}\n\n${pageUrl}`;
+export const getSingleDressMessage = (dressName, pageUrl, code) =>
+  `Olá! Estou navegando no site da Iara Noivas e gostaria de mais informações sobre esse vestido: ${dressName}${code ? ` (Cód. ${code})` : ""}\n\n${pageUrl}`;
 
 export const getScheduleMessage = () =>
   "Olá! Gostaria de agendar um atendimento para conhecer os vestidos.";

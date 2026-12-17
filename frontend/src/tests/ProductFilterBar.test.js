@@ -51,4 +51,19 @@ describe("ProductFilterBar", () => {
     fireEvent.click(screen.getByText("Limpar filtros"));
     expect(onClear).toHaveBeenCalled();
   });
+
+  test("Campo de código só aparece com onCodeChange e repassa o texto digitado", () => {
+    const { rerender } = render(<ProductFilterBar {...baseProps} modelOptions={["sereia"]} />);
+    expect(screen.queryByLabelText("Filtrar por código do vestido")).not.toBeInTheDocument();
+
+    const onCodeChange = jest.fn();
+    rerender(<ProductFilterBar {...baseProps} modelOptions={["sereia"]} onCodeChange={onCodeChange} />);
+    fireEvent.change(screen.getByLabelText("Filtrar por código do vestido"), { target: { value: "F0065" } });
+    expect(onCodeChange).toHaveBeenCalledWith("F0065");
+  });
+
+  test("Código preenchido conta como filtro ativo", () => {
+    render(<ProductFilterBar {...baseProps} codeValue="F0065" onCodeChange={() => {}} />);
+    expect(screen.getByText("Limpar filtros")).toBeInTheDocument();
+  });
 });
