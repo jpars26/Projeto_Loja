@@ -81,8 +81,10 @@ describe("ContactForm Component", () => {
     // Simula a digitação de um e-mail inválido
     fireEvent.change(emailInput, { target: { value: "email-invalido" } });
   
-    // Simula o clique no botão de enviar para acionar a validação
-    fireEvent.click(screen.getByRole("button", { name: /enviar mensagem/i }));
+    // Dispara o submit direto no form: o jsdom atual (como o navegador) bloqueia
+    // o clique no botão por causa da validação nativa de type="email", então
+    // assim testamos a validação própria do componente.
+    fireEvent.submit(screen.getByRole("button", { name: /enviar mensagem/i }).closest("form"));
   
     // 🔹 Aguarde a mensagem de erro ser renderizada no DOM
     await waitFor(() => {
