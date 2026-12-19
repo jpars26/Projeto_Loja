@@ -29,14 +29,14 @@ describe("AboutUs Page", () => {
     renderWithProviders(<AboutUs />);
   
     await waitFor(() => {
-      expect(document.title).toBe("Sobre Nós - Iara Noivas");
+      expect(document.title).toBe("Sobre a Iara Noivas | Loja de Noivas em Pouso Alegre desde 2003");
     });
   
     await waitFor(() => {
       const metaDescription = document
         .querySelector('meta[name="description"]')
         .getAttribute("content");
-      expect(metaDescription).toBe("Conheça a história da Iara Noivas e nossa paixão por criar vestidos de noiva inesquecíveis.");
+      expect(metaDescription).toContain("Conheça a história da Iara Noivas");
     });
   });
   

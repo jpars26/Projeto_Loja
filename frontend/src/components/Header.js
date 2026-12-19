@@ -8,7 +8,7 @@ import "react-lazy-load-image-component/src/effects/blur.css";
 import logo from "../assets/images/logoGrande.webp";
 
 const NAV_LINKS = [
-  { to: "/home", label: "Início" },
+  { to: "/", label: "Início" },
   { to: "/collections", label: "Coleção" },
   { to: "/about", label: "Sobre" },
   { to: "/contact", label: "Contato" },
@@ -29,7 +29,7 @@ const Header = () => {
   return (
     <header className="fixed left-0 top-0 z-50 w-full border-b border-hairline bg-surface">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link to="/home" className="shrink-0">
+        <Link to="/" className="shrink-0">
           <LazyLoadImage src={logo} alt="Logo Iara Noiva" className="h-10 w-auto sm:h-12" />
         </Link>
 

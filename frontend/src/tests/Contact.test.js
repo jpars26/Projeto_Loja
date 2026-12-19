@@ -21,13 +21,22 @@ describe("Contact Page", () => {
     renderPage();
 
     expect(screen.getByRole("heading", { name: /vamos conversar/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /envie uma mensagem/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /dúvidas frequentes/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /nossa localização/i })).toBeInTheDocument();
   });
 
+  test("Não tem formulário, só o contato pelo WhatsApp", () => {
+    const { container } = renderPage();
+
+    expect(container.querySelector("form, input, textarea")).toBeNull();
+    expect(screen.getByRole("link", { name: "Conversar pelo WhatsApp" })).toHaveAttribute(
+      "href",
+      "https://wa.me/5535998127656"
+    );
+  });
+
   test("SEO está configurado corretamente", async () => {
     renderPage();
-    expect(document.title).toBe("Fale Conosco - Iara Noivas");
+    expect(document.title).toBe("Contato e Endereço | Iara Noivas em Pouso Alegre, MG");
   });
 });

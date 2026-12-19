@@ -109,7 +109,7 @@ describe("CollectionsPage — vitrine de escolha (sem categoria)", () => {
 
     await waitFor(() => {
       expect(document.title).toBe(
-        "Iara Noivas | Coleções — Vestidos de Noiva, Ternos e Vestidos de Festa"
+        "Coleções: Vestidos de Noiva, Festa e Ternos | Iara Noivas"
       );
     });
   });

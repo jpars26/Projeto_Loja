@@ -13,28 +13,34 @@ import ScrollToTop from "./components/ScrollToTop";
 import PageTransition from "./components/PageTransition";
 
 
-function App() {
+export function AppContent() {
   return (
     <HelmetProvider>
       <MoodboardProvider>
-        <Router>
-          <ScrollToTop />
-          <PageTransition>
-            <Routes>
-              <Route path="/" element={<Navigate to="/home" replace />} />
-              {/* Páginas principais */}
-              <Route path="/home" element={<HomePage />} />
-              <Route path="/about" element={<AboutUs />} />
-              <Route path="/collections" element={<CollectionsPage />} />
-              <Route path="/moodboard" element={<MoodboardPage />} />
-              <Route path="/collections/:slug" element={<CollectionSlugRouter />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="*" element={<Navigate to="/home" replace />} />
-            </Routes>
-          </PageTransition>
-        </Router>
+        <ScrollToTop />
+        <PageTransition>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            {/* Páginas principais */}
+            <Route path="/home" element={<Navigate to="/" replace />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/moodboard" element={<MoodboardPage />} />
+            <Route path="/collections/:slug" element={<CollectionSlugRouter />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </PageTransition>
       </MoodboardProvider>
     </HelmetProvider>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
+    </Router>
   );
 }
 

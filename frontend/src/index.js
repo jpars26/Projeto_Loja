@@ -4,6 +4,10 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+// As tags geradas no build (scripts/prerender.mjs) dão lugar às do <Seo>,
+// senão ficariam duplicadas ao navegar entre páginas.
+document.head.querySelectorAll("[data-prerender]").forEach((tag) => tag.remove());
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>

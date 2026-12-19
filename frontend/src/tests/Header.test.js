@@ -14,7 +14,7 @@ describe("Navbar do Header", () => {
       </BrowserRouter>
     );
 
-    expect(screen.getByRole("link", { name: /início/i })).toHaveAttribute("href", "/home");
+    expect(screen.getByRole("link", { name: /início/i })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: /coleção/i })).toHaveAttribute("href", "/collections");
     expect(screen.getByRole("link", { name: /sobre/i })).toHaveAttribute("href", "/about");
     expect(screen.getByRole("link", { name: /contato/i })).toHaveAttribute("href", "/contact");

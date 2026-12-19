@@ -32,7 +32,6 @@ firebase-config.json
 .env.production
 .env.development
 .env.test
-firestore.rules
 firestore.indexes.json
 
 # 🔥 Firebase Functions (se você usar)
@@ -43,6 +42,7 @@ functions/firebase-error.log
 
 # 🚀 Build do React (evita subir arquivos gerados pelo build)
 build/
+.ssr/
 
 # 🖼️ Ignorar arquivos desnecessários de cache do sistema operacional
 .DS_Store

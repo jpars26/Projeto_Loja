@@ -30,7 +30,7 @@ describe("HomePage Component", () => {
     expect(screen.getByTestId("testimonials-section")).toBeInTheDocument();
     expect(screen.getByTestId("cta-section")).toBeInTheDocument();
     const whatsappButtons = screen.queryAllByTestId("whatsapp-button-main");
-    expect(whatsappButtons.length).toBeGreaterThan(0); // Pelo menos um botão deve existir
+    expect(whatsappButtons).toHaveLength(1); // Só o botão do Layout, sem duplicar
 
 
   });
@@ -46,13 +46,13 @@ describe("HomePage Component", () => {
 
     // 🔹 Aguarda a atualização do título da página
     await waitFor(() => {
-        expect(document.title).toBe("Iara Noivas - Vestidos de Noiva Exclusivos");
+        expect(document.title).toBe("Iara Noivas | Vestidos de Noiva, Festa e Ternos em Pouso Alegre, MG");
     });
 
     // 🔹 Verifica a meta descrição
     await waitFor(() => {
         const metaDescription = document.querySelector('meta[name="description"]');
-        expect(metaDescription).toHaveAttribute("content", "Os vestidos de noiva mais sofisticados para seu casamento dos sonhos.");
+        expect(metaDescription).toHaveAttribute("content", expect.stringContaining("Pouso Alegre, MG"));
     });
     });
 });

@@ -1,7 +1,7 @@
 // src/pages/Contact.js
 
-import { Helmet } from "react-helmet-async";
-import ContactForm from "../components/ContactForm";
+import Seo from "../components/Seo";
+import faq from "../data/faq";
 import Layout from "../layout/Layout";
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
 import { useReveal } from "../hooks/useReveal";
@@ -9,21 +9,12 @@ import { useReveal } from "../hooks/useReveal";
 const Contact = () => {
     const heroRef = useReveal();
     const infoRef = useReveal();
-    const formRef = useReveal();
     const faqRef = useReveal();
     const mapRef = useReveal();
 
     return (
         <Layout>
-            {/* 🔹 SEO para melhor indexação */}
-            <Helmet>
-                <title>Fale Conosco - Iara Noivas</title>
-                <meta name="description" content="Entre em contato para saber mais sobre nossos vestidos de noiva e agendar um atendimento personalizado." />
-                <meta property="og:title" content="Fale Conosco - Iara Noivas" />
-                <meta property="og:description" content="Envie uma mensagem e fale diretamente com nossa equipe." />
-                <meta property="og:url" content="https://www.iaranoivas.com.br/contact" />
-                <meta property="og:type" content="website" />
-            </Helmet>
+            <Seo path="/contact" />
 
             {/* 🔹 Hero Section com imagem impactante */}
             <section ref={heroRef} className="bg-ink px-4 py-16 text-center text-bone sm:px-6">
@@ -35,6 +26,7 @@ const Contact = () => {
                     href="https://wa.me/5535998127656"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Conversar pelo WhatsApp"
                     className="mt-6 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-xl text-bone transition-transform hover:scale-110"
                 >
                     <FaWhatsapp />
@@ -67,14 +59,14 @@ const Contact = () => {
 
                 {/* Card Endereço */}
                 <a
-                    href="https://www.google.com/maps/search/?api=1&query=Rua+Dr+Lisboa+231+Pouso+Alegre+MG"
+                    href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Lisboa+231+Pouso+Alegre+MG"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block bg-surface p-8 text-center transition-colors hover:bg-bone"
                 >
                     <FaMapMarkerAlt className="mx-auto mb-3 text-2xl text-accent" />
                     <h3 className="font-display text-lg font-medium text-ink">Endereço</h3>
-                    <p className="mt-1 font-body text-sm text-ink/70">Rua Doutor Lisboa, Nº 231 – Pouso Alegre, MG</p>
+                    <p className="mt-1 font-body text-sm text-ink/70">Av. Doutor Lisboa, 231, Centro – Pouso Alegre, MG</p>
                 </a>
             </section>
 
@@ -84,43 +76,14 @@ const Contact = () => {
                     Dúvidas Frequentes
                 </h2>
                 <div className="mt-8 space-y-6">
-                    <div className="border-t border-hairline pt-4">
-                        <h3 className="font-display text-base font-medium text-ink">
-                            Como agendar uma prova de vestido?
-                        </h3>
-                        <p className="mt-1 font-body text-sm text-ink/70">
-                            Entre em contato pelo WhatsApp ou pelo formulário para marcar um horário com nossa equipe.
-                        </p>
-                    </div>
-                    <div className="border-t border-hairline pt-4">
-                        <h3 className="font-display text-base font-medium text-ink">
-                            Quais formas de pagamento são aceitas?
-                        </h3>
-                        <p className="mt-1 font-body text-sm text-ink/70">
-                            Trabalhamos com cartão de crédito, PIX e parcelamento especial para noivas.
-                        </p>
-                    </div>
-                    <div className="border-t border-hairline pt-4">
-                        <h3 className="font-display text-base font-medium text-ink">
-                            Preciso marcar horário para atendimento?
-                        </h3>
-                        <p className="mt-1 font-body text-sm text-ink/70">
-                            Não, recomendamos o agendamento para pessoas interessadas em ver vestidos de noiva ou confeccionar seu vestido.
-                        </p>
-                    </div>
+                    {faq.map(({ question, answer }) => (
+                        <div key={question} className="border-t border-hairline pt-4">
+                            <h3 className="font-display text-base font-medium text-ink">{question}</h3>
+                            <p className="mt-1 font-body text-sm text-ink/70">{answer}</p>
+                        </div>
+                    ))}
                 </div>
             </section>
-            {/* 🔹 Formulário de Contato */}
-            <section ref={formRef} className="mx-auto max-w-2xl px-4 py-12 text-center sm:px-6">
-                <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">Envie uma Mensagem</h2>
-                <p className="mt-2 font-body text-sm text-ink/70">
-                    Preencha o formulário abaixo e retornaremos o mais rápido possível.
-                </p>
-                <div className="mt-8 text-left">
-                    <ContactForm />
-                </div>
-            </section>
-
 
             {/* 🔹 Mapa Interativo */}
             <section ref={mapRef} className="mx-auto max-w-5xl px-4 pb-16 text-center sm:px-6">

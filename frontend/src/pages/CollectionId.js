@@ -2,7 +2,7 @@ import { useMemo, useRef } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import collections from "../data/catalog";
 import Layout from "../layout/Layout";
-import { Helmet } from "react-helmet-async";
+import Seo from "../components/Seo";
 import ProductCard from "../components/ProductCard";
 import ProductFilterBar from "../components/ProductFilterBar";
 import FilteredProductGrid from "../components/FilteredProductGrid";
@@ -69,9 +69,7 @@ const Collection_ID = () => {
 
   return (
     <Layout title={collection.name}>
-      <Helmet>
-        <title>Iara Noivas - Vestidos de Noiva </title>
-      </Helmet>
+      <Seo path={`/collections/${collection.id}`} />
 
       <div className="mx-auto max-w-6xl px-4 pt-8 text-center sm:px-6">
         <h1 className="sr-only">{collection.name}</h1>

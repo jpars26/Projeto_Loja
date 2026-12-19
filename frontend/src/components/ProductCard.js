@@ -5,6 +5,7 @@ import { FaHeart, FaShareAlt, FaWhatsapp, FaThumbsUp } from "react-icons/fa";
 import { useMoodboard } from "../context/MoodboardContext";
 import { shareCurrentPage } from "../utils/shareCurrentPage";
 import { buildDressShareUrl, shareSingleDress } from "../utils/shareSingleDress";
+import describeProduct from "../utils/describeProduct";
 import FabricTag from "./FabricTag";
 
 const ProductCard = ({ product }) => {
@@ -41,7 +42,7 @@ const ProductCard = ({ product }) => {
           effect="blur"
           src={product.image}
           loading="lazy"
-          alt={product.name}
+          alt={describeProduct(product)}
           className="h-full w-full object-cover"
           wrapperClassName="block h-full w-full"
         />

@@ -22,12 +22,16 @@ const Hero = () => {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
+  // No HTML gerado no build não dá para saber se é celular ou computador;
+  // sem esta checagem o navegador começaria a baixar o vídeo errado.
+  const canRenderVideo = typeof window !== "undefined";
+
   return (
     <section
       className="relative flex min-h-[70vh] items-end overflow-hidden bg-ink sm:min-h-[85vh]"
       data-testid="hero-section"
     >
-      <video
+      {canRenderVideo && <video
         key={isMobile ? "mobile" : "desktop"}
         ref={parallaxRef}
         autoPlay
@@ -48,7 +52,7 @@ const Hero = () => {
           </>
         )}
         Seu navegador não suporta vídeos.
-      </video>
+      </video>}
 
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
 

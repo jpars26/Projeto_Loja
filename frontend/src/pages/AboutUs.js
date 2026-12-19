@@ -1,6 +1,6 @@
 import CustomerGallery from '../components/CustomerGallery';
 import Layout from '../layout/Layout';
-import { Helmet } from "react-helmet-async";
+import Seo from "../components/Seo";
 import { FaCheckCircle, FaClock, FaStar } from "react-icons/fa";
 import logo from "../assets/images/loguinho.webp";
 import { LazyLoadImage } from "react-lazy-load-image-component";
@@ -29,21 +29,7 @@ const AboutUs = () => {
 
   return (
     <Layout>
-      {/* SEO para a página Sobre Nós */}
-      <Helmet>
-        <title>Sobre Nós - Iara Noivas</title>
-        <meta
-          name="description"
-          content="Conheça a história da Iara Noivas e nossa paixão por criar vestidos de noiva inesquecíveis."
-        />
-        <meta property="og:title" content="Sobre Nós - Iara Noivas" />
-        <meta
-          property="og:description"
-          content="Descubra como a Iara Noivas se tornou referência em vestidos de casamento sofisticados e elegantes."
-        />
-        <meta property="og:url" content="https://www.iaranoivas.com.br/about" />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <Seo path="/about" />
 
       {/* Seção Hero */}
       <section ref={introRef} className="bg-ink px-4 py-20 text-center text-bone sm:px-6">

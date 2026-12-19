@@ -8,10 +8,13 @@ gsap.registerPlugin(ScrollTrigger);
 const PageTransition = ({ children }) => {
   const location = useLocation();
   const containerRef = useRef(null);
+  // Na primeira carga o conteúdo já veio pronto no HTML; animar aqui só o faria piscar.
+  const initialPathRef = useRef(location.pathname);
 
   useLayoutEffect(() => {
     const element = containerRef.current;
-    if (!element) return undefined;
+    if (!element || initialPathRef.current === location.pathname) return undefined;
+    initialPathRef.current = null;
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {

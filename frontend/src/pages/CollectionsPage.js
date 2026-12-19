@@ -4,9 +4,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import ProductFilterBar from "../components/ProductFilterBar";
 import FilteredProductGrid from "../components/FilteredProductGrid";
 import CollectionsHub from "../components/CollectionsHub";
+import Seo from "../components/Seo";
 import Layout from "../layout/Layout";
-import { Helmet } from "react-helmet-async";
 import catalog from "../data/catalog";
+import { CATEGORY_CONTENT } from "../seo/siteSeo";
 import flattenCategoryProducts from "../utils/flattenCategoryProducts";
 import {
   computeAvailableFilterOptions,
@@ -19,28 +20,6 @@ const CATEGORIES = [
   { slug: "ternos", label: "Ternos", activeBorderClass: "border-ternos" },
   { slug: "festa", label: "Vestidos de Festa", activeBorderClass: "border-festa" },
 ];
-
-const SEO_BY_CATEGORY = {
-  noivas: {
-    title: "Iara Noivas | Vestidos de Noiva - Coleções Exclusivas",
-    description:
-      "Descubra nossas coleções de vestidos de noiva elegantes e sofisticados para o seu grande dia.",
-    ogTitle: "Iara Noivas - Coleções de Vestidos de Noiva",
-    ogDescription: "Conheça nossas coleções de vestidos para noivas sofisticadas.",
-  },
-  ternos: {
-    title: "Iara Noivas | Ternos - Coleções Exclusivas",
-    description: "Descubra nossas coleções de ternos para casamentos e eventos especiais.",
-    ogTitle: "Iara Noivas - Coleções de Ternos",
-    ogDescription: "Conheça nossas coleções de ternos.",
-  },
-  festa: {
-    title: "Iara Noivas | Vestidos de Festa - Coleções Exclusivas",
-    description: "Descubra nossas coleções de vestidos de festa para todas as ocasiões.",
-    ogTitle: "Iara Noivas - Coleções de Vestidos de Festa",
-    ogDescription: "Conheça nossas coleções de vestidos de festa.",
-  },
-};
 
 const CollectionsPage = ({ category }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -91,38 +70,18 @@ const CollectionsPage = ({ category }) => {
   if (!category) {
     return (
       <Layout>
-        <Helmet>
-          <title>Iara Noivas | Coleções — Vestidos de Noiva, Ternos e Vestidos de Festa</title>
-          <meta
-            name="description"
-            content="Descubra as coleções da Iara Noivas: vestidos de noiva, ternos e vestidos de festa em looks exclusivos para cada ocasião."
-          />
-          <meta property="og:title" content="Iara Noivas - Coleções" />
-          <meta
-            property="og:description"
-            content="Vestidos de noiva, ternos e vestidos de festa em coleções exclusivas."
-          />
-          <meta property="og:url" content="https://www.iaranoivas.com.br/collections" />
-          <meta property="og:type" content="website" />
-        </Helmet>
+        <Seo path="/collections" />
 
         <CollectionsHub />
       </Layout>
     );
   }
 
-  const seo = SEO_BY_CATEGORY[category] ?? SEO_BY_CATEGORY.noivas;
+  const content = CATEGORY_CONTENT[category];
 
   return (
     <Layout>
-      <Helmet>
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        <meta property="og:title" content={seo.ogTitle} />
-        <meta property="og:description" content={seo.ogDescription} />
-        <meta property="og:url" content={`https://www.iaranoivas.com.br/collections/${category}`} />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <Seo path={`/collections/${category}`} />
 
       <nav
         className="mx-auto flex max-w-6xl justify-center gap-6 border-b border-hairline px-4 pt-16 sm:px-6"
@@ -142,6 +101,11 @@ const CollectionsPage = ({ category }) => {
           </Link>
         ))}
       </nav>
+
+      <header className="mx-auto max-w-3xl px-4 pt-10 text-center sm:px-6">
+        <h1 className="font-display text-2xl font-medium text-ink sm:text-3xl">{content.heading}</h1>
+        <p className="mt-3 font-body text-sm text-ink/70 sm:text-base">{content.intro}</p>
+      </header>
 
       <ProductFilterBar
         colorOptions={filterOptions.colors}

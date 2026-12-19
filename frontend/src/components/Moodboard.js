@@ -10,7 +10,7 @@ const Moodboard = () => {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-      <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">Meu Favorito</h2>
+      <h1 className="font-display text-2xl font-medium text-ink sm:text-3xl">Meu Favorito</h1>
       {moodboardItems.length === 0 ? (
         <p className="mt-6 font-body text-sm text-ink/70">
           Você ainda não adicionou nada a sua lista de favoritos.
