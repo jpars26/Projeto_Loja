@@ -12,7 +12,7 @@ export const OG_IMAGE_ALT = "Iara Noivas, loja de vestidos de noiva, festa e ter
 export const BUSINESS = {
   name: "Iara Noivas",
   description:
-    "Loja especializada em vestidos de noiva, madrinha, mãe de noiva, formatura e festa, ternos e confecção sob medida em Pouso Alegre, Minas Gerais, desde 2003.",
+    "Loja especializada em vestidos de noiva, aluguel de vestidos de festa (madrinha, mãe de noiva e formatura) e de ternos, e confecção sob medida em Pouso Alegre, Minas Gerais, desde 2003.",
   telephone: "+55 35 99812-7656",
   email: "iaranoivas2023@gmail.com",
   street: "Av. Doutor Lisboa, 231 - Centro",
@@ -35,35 +35,35 @@ export const CATEGORY_CONTENT = {
   },
   ternos: {
     label: "Ternos",
-    heading: "Ternos em Pouso Alegre",
+    heading: "Aluguel de ternos em Pouso Alegre",
     intro:
-      "Ternos para noivos, padrinhos e eventos especiais na Iara Noivas, em Pouso Alegre, MG. Fale com a nossa equipe pelo WhatsApp para saber mais sobre os modelos.",
-    title: "Ternos para Casamento em Pouso Alegre, MG | Iara Noivas",
+      "Aluguel de ternos para noivos, padrinhos e eventos especiais na Iara Noivas, em Pouso Alegre, MG. Fale com a nossa equipe pelo WhatsApp para saber mais sobre os modelos.",
+    title: "Aluguel de Ternos para Casamento em Pouso Alegre, MG | Iara Noivas",
     description:
-      "Ternos para noivos, padrinhos e eventos especiais em Pouso Alegre, MG. Conheça os modelos da Iara Noivas e agende seu atendimento pelo WhatsApp.",
+      "Aluguel de ternos para noivos, padrinhos e eventos especiais em Pouso Alegre, MG. Conheça os modelos da Iara Noivas e agende seu atendimento pelo WhatsApp.",
   },
   festa: {
     label: "Vestidos de Festa",
-    heading: "Vestidos de festa, madrinha e formatura em Pouso Alegre",
+    heading: "Aluguel de vestidos de festa, madrinha e formatura em Pouso Alegre",
     intro:
-      "Vestidos longos para madrinhas, mães de noiva, formandas e convidadas, em várias cores e modelos. Filtre por cor, modelo ou código e agende sua prova na Iara Noivas, em Pouso Alegre, MG.",
-    title: "Vestidos de Festa, Madrinha e Formatura em Pouso Alegre | Iara Noivas",
+      "Aluguel de vestidos longos para madrinhas, mães de noiva, formandas e convidadas, em várias cores e modelos. Filtre por cor, modelo ou código e agende sua prova na Iara Noivas, em Pouso Alegre, MG.",
+    title: "Aluguel de Vestidos de Festa e Madrinha em Pouso Alegre | Iara Noivas",
     description:
-      "Vestidos de festa longos para madrinha, mãe de noiva e formatura em Pouso Alegre, MG. Filtre por cor e modelo na Iara Noivas e agende sua prova pelo WhatsApp.",
+      "Aluguel de vestidos de festa longos para madrinha, mãe de noiva e formatura em Pouso Alegre, MG. Escolha por cor e modelo e agende sua prova pelo WhatsApp.",
   },
 };
 
 const STATIC_PAGES = {
   "/": {
-    title: "Iara Noivas | Vestidos de Noiva, Festa e Ternos em Pouso Alegre, MG",
+    title: "Iara Noivas | Vestidos de Noiva, Aluguel de Festa e Ternos em Pouso Alegre",
     description:
-      "Vestidos de noiva, madrinha, formatura e festa, ternos e confecção sob medida em Pouso Alegre, MG. Há mais de 20 anos. Agende sua prova pelo WhatsApp.",
+      "Vestidos de noiva, aluguel de vestidos de festa e ternos e confecção sob medida em Pouso Alegre, MG, há mais de 20 anos. Agende sua prova pelo WhatsApp.",
   },
   "/collections": {
     label: "Coleções",
     title: "Coleções: Vestidos de Noiva, Festa e Ternos | Iara Noivas",
     description:
-      "Conheça as coleções da Iara Noivas em Pouso Alegre, MG: vestidos de noiva, vestidos de festa para madrinhas e formandas, e ternos para cada ocasião.",
+      "Coleções da Iara Noivas em Pouso Alegre, MG: vestidos de noiva, aluguel de vestidos de festa para madrinhas e formandas e aluguel de ternos para cada ocasião.",
   },
   "/about": {
     label: "Sobre",

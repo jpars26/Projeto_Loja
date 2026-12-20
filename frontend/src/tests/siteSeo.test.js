@@ -58,4 +58,21 @@ describe("SEO do site", () => {
     );
     expect(describeProduct({ id: "festa-p1", name: "Azul Longo" })).toBe("Azul Longo");
   });
+
+  test("anuncia o aluguel de vestidos de festa e ternos, mas não de vestidos de noiva", () => {
+    ["/collections/festa", "/collections/ternos"].forEach((path) => {
+      const { title, description, heading } = getSeo(path);
+      [title, description, heading].forEach((text) => expect(text.toLowerCase()).toContain("aluguel"));
+    });
+    const noivas = getSeo("/collections/noivas");
+    expect(`${noivas.title} ${noivas.description} ${noivas.heading} ${noivas.intro}`.toLowerCase()).not.toContain(
+      "aluguel"
+    );
+    expect(getSeo("/").title.toLowerCase()).toContain("aluguel");
+  });
+
+  test("o FAQ da página de contato responde sobre o aluguel", () => {
+    const faqPage = getJsonLd("/contact")["@graph"].find((item) => item["@type"] === "FAQPage");
+    expect(faqPage.mainEntity.some((question) => /alugam/i.test(question.name))).toBe(true);
+  });
 });

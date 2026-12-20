@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 // Texto da página inicial com as buscas que trazem clientes à loja ("vestido
-// de noiva em Pouso Alegre", "vestido de madrinha", "ternos para casamento")
+// de noiva em Pouso Alegre", "aluguel de vestido de festa", "aluguel de terno")
 // e links para cada coleção. Escrito para pessoas: sem repetir palavras-chave.
 const HomeIntro = () => (
   <section className="bg-surface px-4 py-14 sm:px-6" aria-labelledby="home-intro-title">
@@ -17,11 +17,11 @@ const HomeIntro = () => (
         </Link>{" "}
         nos modelos princesa, sereia e evasê,{" "}
         <Link to="/collections/festa" className="text-accent underline-offset-2 hover:underline">
-          vestidos de festa longos para madrinha e formatura
+          aluguel de vestidos de festa longos para madrinha e formatura
         </Link>{" "}
         em várias cores e{" "}
         <Link to="/collections/ternos" className="text-accent underline-offset-2 hover:underline">
-          ternos para noivos e padrinhos
+          aluguel de ternos para noivos e padrinhos
         </Link>
         . Também fazemos confecção sob medida, para quem quer um vestido exclusivo.
       </p>

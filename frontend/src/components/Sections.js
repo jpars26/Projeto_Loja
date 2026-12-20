@@ -73,7 +73,7 @@ const Sections = () => {
 
       {/* 📌 Bloco Produtos e Depoimentos lado a lado */}
       <section ref={dualSectionRef} className="bg-surface px-4 py-16 text-center sm:px-6" data-testid="dual-section">
-        <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:divide-x md:divide-hairline">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-12 md:grid-cols-2 md:divide-x md:divide-hairline">
           <div className="flex flex-col items-center md:pr-8">
             <h2 className="font-display text-xl font-medium text-ink sm:text-2xl">
               Descubra Nossos Vestidos Exclusivos
