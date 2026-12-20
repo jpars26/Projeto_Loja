@@ -5,6 +5,12 @@ import faq from "../data/faq";
 import Layout from "../layout/Layout";
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
 import { useReveal } from "../hooks/useReveal";
+import { BUSINESS } from "../seo/siteSeo";
+import { STORE_PHONE_NUMBER, buildWhatsAppUrl } from "../utils/whatsapp";
+
+const EMAIL_HREF = `mailto:${BUSINESS.email}?subject=${encodeURIComponent("Contato via site")}&body=${encodeURIComponent(
+    "Olá, estou entrando em contato através do site e gostaria de saber mais."
+)}`;
 
 const Contact = () => {
     const heroRef = useReveal();
@@ -37,7 +43,7 @@ const Contact = () => {
             <section ref={infoRef} className="mx-auto grid max-w-5xl grid-cols-1 gap-px bg-hairline px-4 py-12 sm:grid-cols-3 sm:px-6">
                 {/* Card Telefone/WhatsApp */}
                 <a
-                    href="https://wa.me/5535998127656?text=Olá, gostaria de mais informações sobre os vestidos da Iara Noivas!"
+                    href={buildWhatsAppUrl(STORE_PHONE_NUMBER, "Olá, gostaria de mais informações sobre os vestidos da Iara Noivas!")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block bg-surface p-8 text-center transition-colors hover:bg-bone"
@@ -49,7 +55,7 @@ const Contact = () => {
 
                 {/* Card E-mail */}
                 <a
-                    href="mailto:iaranoivas2023@gmail.com?subject=Contato via site&body=Olá, estou entrando em contato através do site e gostaria de saber mais."
+                    href={EMAIL_HREF}
                     className="block bg-surface p-8 text-center transition-colors hover:bg-bone"
                 >
                     <FaEnvelope className="mx-auto mb-3 text-2xl text-accent" />
@@ -59,7 +65,7 @@ const Contact = () => {
 
                 {/* Card Endereço */}
                 <a
-                    href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Lisboa+231+Pouso+Alegre+MG"
+                    href={BUSINESS.map}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block bg-surface p-8 text-center transition-colors hover:bg-bone"

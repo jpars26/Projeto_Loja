@@ -58,13 +58,14 @@ const Hero = () => {
 
       <div className="relative z-10 max-w-xl px-6 pb-14 sm:px-12 sm:pb-20">
         <p className="font-label text-xs uppercase tracking-[0.2em] text-bone/80">
-          Iara Noivas
+          Iara Noivas · Pouso Alegre, MG
         </p>
         <h1 className="mt-3 font-display text-2xl font-medium leading-tight text-bone sm:text-4xl">
-          Há mais de 20 anos contando histórias através de vestidos
+          Vestidos de noiva, festa e ternos em Pouso Alegre
         </h1>
         <p className="mt-4 max-w-md font-body text-sm text-bone/80 sm:text-base">
-          Noivas, ternos e vestidos de festa em coleções exclusivas, feitos para o seu grande dia.
+          Há mais de 20 anos contando histórias através de vestidos: noivas, madrinhas, formandas e
+          ternos em coleções exclusivas, feitos para o seu grande dia.
         </p>
         <div className="cta-glow-wrap mt-6">
           <Link

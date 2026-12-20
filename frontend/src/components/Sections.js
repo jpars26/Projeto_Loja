@@ -8,6 +8,7 @@ import "slick-carousel/slick/slick-theme.css";
 import testimonials from "../data/testimonials";
 import collectionsHomePage from "../data/collectionsHomePage";
 import { useReveal } from "../hooks/useReveal";
+import { STORE_PHONE_NUMBER, buildWhatsAppUrl, getScheduleMessage } from "../utils/whatsapp";
 
 const Sections = () => {
   const sliderSettings = {
@@ -40,11 +41,7 @@ const Sections = () => {
     }
   ];
 
-  const getWhatsAppLink = (message) => {
-    const phoneNumber = "5535998127656";
-    const encodedMessage = encodeURIComponent(message);
-    return `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-  };
+  const getWhatsAppLink = (message) => buildWhatsAppUrl(STORE_PHONE_NUMBER, message);
 
   const differentialsRef = useReveal();
   const dualSectionRef = useReveal();
@@ -89,7 +86,7 @@ const Sections = () => {
             <div className="mt-6 w-full max-w-sm">
               <Slider {...sliderSettings}>
                 {collectionsHomePage.map((collection, index) => (
-                  <div key={index} className="px-1 text-center">
+                  <div key={collection.name} className="px-1 text-center">
                     <LazyLoadImage
                       src={collection.image}
                       alt={collection.name}
@@ -154,10 +151,13 @@ const Sections = () => {
         <p className="mt-2 font-body text-sm text-ink/70">
           Entre em contato e agende uma consultoria exclusiva.
         </p>
-        <a href="https://wa.me/+5535998127656" target="_blank" rel="noopener noreferrer">
-          <button className="mt-6 border border-accent bg-accent px-5 py-2 font-label text-xs uppercase tracking-wide text-bone transition-colors hover:bg-transparent hover:text-accent">
-            Agendar Atendimento
-          </button>
+        <a
+          href={buildWhatsAppUrl(STORE_PHONE_NUMBER, getScheduleMessage())}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-block border border-accent bg-accent px-5 py-2 font-label text-xs uppercase tracking-wide text-bone transition-colors hover:bg-transparent hover:text-accent"
+        >
+          Agendar Atendimento
         </a>
       </section>
     </div>

@@ -1,25 +1,53 @@
 import React, { createContext, useState, useContext } from "react";
+import catalog from "../data/catalog";
 
-// Criando o contexto
+const STORAGE_KEY = "moodboard";
+
 const MoodboardContext = createContext();
 
-export const MoodboardProvider = ({ children }) => {
-  const [moodboardItems, setMoodboardItems] = useState([]);
+const productsById = new Map(
+  catalog.flatMap((collection) => collection.products).map((product) => [product.id, product])
+);
 
-  // Função para adicionar vestidos
+// Lê os favoritos salvos. Cada um é trocado pela versão atual do catálogo: o
+// endereço das fotos muda a cada deploy, e vestidos que saíram do site somem.
+// No HTML gerado no build não há localStorage, e um valor corrompido não pode
+// derrubar o site.
+const loadSavedItems = () => {
+  if (typeof window === "undefined") return [];
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+    if (!Array.isArray(saved)) return [];
+    return saved.map((item) => productsById.get(item?.id)).filter(Boolean);
+  } catch {
+    return [];
+  }
+};
+
+const saveItems = (items) => {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Navegação privada ou armazenamento cheio: os favoritos ficam só na sessão.
+  }
+};
+
+export const MoodboardProvider = ({ children }) => {
+  const [moodboardItems, setMoodboardItems] = useState(loadSavedItems);
+
   const addToMoodboard = (item) => {
     setMoodboardItems((prevItems) => {
+      if (prevItems.some((saved) => saved.id === item.id)) return prevItems;
       const updatedItems = [...prevItems, item];
-      localStorage.setItem("moodboard", JSON.stringify(updatedItems)); // Salva no localStorage
+      saveItems(updatedItems);
       return updatedItems;
     });
   };
 
-  // Função para remover vestidos
   const removeFromMoodboard = (id) => {
     setMoodboardItems((prevItems) => {
       const updatedItems = prevItems.filter((item) => item.id !== id);
-      localStorage.setItem("moodboard", JSON.stringify(updatedItems));
+      saveItems(updatedItems);
       return updatedItems;
     });
   };
@@ -31,5 +59,4 @@ export const MoodboardProvider = ({ children }) => {
   );
 };
 
-// Hook para usar o contexto
 export const useMoodboard = () => useContext(MoodboardContext);

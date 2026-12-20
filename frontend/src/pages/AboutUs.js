@@ -85,10 +85,13 @@ const AboutUs = () => {
         <p className="mt-2 font-body text-sm text-ink/70">
           Entre em contato e agende uma consultoria exclusiva.
         </p>
-        <a href={buildWhatsAppUrl(STORE_PHONE_NUMBER, getScheduleMessage())} target="_blank" rel="noopener noreferrer">
-          <button className="mt-6 border border-accent bg-accent px-5 py-2 font-label text-xs uppercase tracking-wide text-bone transition-colors hover:bg-transparent hover:text-accent">
-            Agendar Atendimento
-          </button>
+        <a
+          href={buildWhatsAppUrl(STORE_PHONE_NUMBER, getScheduleMessage())}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-block border border-accent bg-accent px-5 py-2 font-label text-xs uppercase tracking-wide text-bone transition-colors hover:bg-transparent hover:text-accent"
+        >
+          Agendar Atendimento
         </a>
       </section>
     </Layout>
