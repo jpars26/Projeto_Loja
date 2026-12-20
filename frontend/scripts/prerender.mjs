@@ -38,6 +38,7 @@ const headFor = (route, { noindex: forceNoindex = false } = {}) => {
     meta("property", "og:site_name", site.BUSINESS.name),
     meta("property", "og:locale", "pt_BR"),
     meta("property", "og:image", site.OG_IMAGE),
+    meta("property", "og:image:alt", site.OG_IMAGE_ALT),
     meta("name", "twitter:card", "summary_large_image"),
     !noindex &&
       `<script type="application/ld+json">${JSON.stringify(site.getJsonLd(route)).replace(/</g, "\\u003c")}</script>`,

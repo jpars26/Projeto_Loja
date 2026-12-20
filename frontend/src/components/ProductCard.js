@@ -26,7 +26,10 @@ const ProductCard = ({ product }) => {
     setTimeout(() => setJustLiked(false), 1000);
   };
 
-  const handleTouchStart = () => {
+  const handleTouchStart = (event) => {
+    // Toques nos botões já têm a própria ação; contar como duplo toque
+    // favoritaria e desfavoritaria o vestido ao mesmo tempo.
+    if (event.target.closest?.("button")) return;
     const now = Date.now();
     const DOUBLE_TAP_DELAY = 300;
     if (now - lastTapRef.current < DOUBLE_TAP_DELAY) {

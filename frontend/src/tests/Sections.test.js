@@ -31,7 +31,7 @@ describe("Sections Component", () => {
 
   test("O botão de agendar atendimento está presente", () => {
     renderComponent();
-    const ctaButton = screen.getByRole("button", { name: /agendar atendimento/i });
-    expect(ctaButton).toBeInTheDocument();
+    const ctaLink = screen.getByRole("link", { name: /agendar atendimento/i });
+    expect(ctaLink.getAttribute("href")).toContain("wa.me/5535998127656");
   });
 });

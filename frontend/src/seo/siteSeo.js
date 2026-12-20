@@ -7,6 +7,7 @@ import faq from "../data/faq";
 // Domínio sem "www": é para onde o www redireciona (301) no Firebase Hosting.
 export const SITE_URL = "https://iaranoivas.com.br";
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE_ALT = "Iara Noivas, loja de vestidos de noiva, festa e ternos em Pouso Alegre, MG";
 
 export const BUSINESS = {
   name: "Iara Noivas",
@@ -134,7 +135,10 @@ const storeSchema = () => ({
   email: BUSINESS.email,
   paymentAccepted: "Cartão de crédito, PIX",
   currenciesAccepted: "BRL",
-  areaServed: { "@type": "City", name: "Pouso Alegre" },
+  areaServed: [
+    { "@type": "City", name: "Pouso Alegre" },
+    { "@type": "AdministrativeArea", name: "Sul de Minas" },
+  ],
   hasMap: BUSINESS.map,
   sameAs: BUSINESS.sameAs,
   address: {

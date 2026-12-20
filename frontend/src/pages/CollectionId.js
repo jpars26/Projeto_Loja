@@ -64,7 +64,12 @@ const Collection_ID = () => {
   const handleClearFilters = () => setSearchParams({}, { replace: true });
 
   if (!collection) {
-    return <h2 className="p-10 text-center font-display text-2xl text-ink">Coleção não encontrada!</h2>;
+    return (
+      <Layout>
+        <Seo path={`/collections/${id}`} />
+        <h1 className="p-10 text-center font-display text-2xl text-ink">Coleção não encontrada!</h1>
+      </Layout>
+    );
   }
 
   return (
@@ -78,7 +83,7 @@ const Collection_ID = () => {
           src={logo}
           loading="lazy"
           alt={collection.name}
-          className="mx-auto max-h-45 w-1/2 object-contain"
+          className="mx-auto max-h-44 w-1/2 object-contain"
         />
         <p className="mt-4 font-body text-sm text-ink/70 sm:text-base">
           Explore nossa coleção exclusiva {collection.name}.

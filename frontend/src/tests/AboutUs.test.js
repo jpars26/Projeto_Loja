@@ -22,7 +22,7 @@ describe("AboutUs Page", () => {
     expect(screen.getByRole("heading", { name: /nossa história/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /por que escolher a iara noivas/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /noivas felizes/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /agendar atendimento/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /agendar atendimento/i })).toBeInTheDocument();
   });
 
   test("SEO está configurado corretamente", async () => {
@@ -79,8 +79,8 @@ describe("AboutUs Page", () => {
   test("Botão de agendar atendimento redireciona corretamente", () => {
     renderWithProviders(<AboutUs />);
 
-    const button = screen.getByRole("button", { name: /agendar atendimento/i });
-    expect(button.closest("a")).toHaveAttribute(
+    const link = screen.getByRole("link", { name: /agendar atendimento/i });
+    expect(link).toHaveAttribute(
       "href",
       "https://wa.me/5535998127656?text=" +
         encodeURIComponent("Olá! Gostaria de agendar um atendimento para conhecer os vestidos.")

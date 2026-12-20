@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { BUSINESS, OG_IMAGE, getSeo } from "../seo/siteSeo";
+import { BUSINESS, OG_IMAGE, OG_IMAGE_ALT, getSeo } from "../seo/siteSeo";
 
 // No build, scripts/prerender.mjs escreve estas mesmas tags direto no <head>.
 const Seo = ({ path }) => {
@@ -20,6 +20,7 @@ const Seo = ({ path }) => {
       <meta property="og:site_name" content={BUSINESS.name} />
       <meta property="og:locale" content="pt_BR" />
       <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image:alt" content={OG_IMAGE_ALT} />
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
   );
