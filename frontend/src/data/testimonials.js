@@ -1,9 +1,9 @@
-import img_1_assets_images_amanda from "../assets/images/amanda.webp";
-import img_2_assets_images_elisa from "../assets/images/elisa.webp";
-import img_3_assets_images_bruna from "../assets/images/bruna.webp";
-import img_4_assets_images_leticia from "../assets/images/leticia.webp";
-import img_5_assets_images_jaqueline from "../assets/images/jaqueline.webp";
-import img_6_assets_images_helizabeth from "../assets/images/helizabeth.webp";
+import img_1_assets_images_amanda from "../assets/images/depoimentos/amanda.webp";
+import img_2_assets_images_elisa from "../assets/images/depoimentos/elisa.webp";
+import img_3_assets_images_bruna from "../assets/images/depoimentos/bruna.webp";
+import img_4_assets_images_leticia from "../assets/images/depoimentos/leticia.webp";
+import img_5_assets_images_jaqueline from "../assets/images/depoimentos/jaqueline.webp";
+import img_6_assets_images_helizabeth from "../assets/images/depoimentos/helizabeth.webp";
 
 const testimonials = [
     {

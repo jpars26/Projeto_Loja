@@ -12,15 +12,15 @@ const HomeIntro = () => (
       <p className="mt-4 font-body text-sm leading-relaxed text-ink/75 sm:text-base">
         Desde 2003, a Iara Noivas veste noivas, madrinhas, mães de noiva, formandas e convidadas
         no Centro de Pouso Alegre, MG. Na loja você encontra{" "}
-        <Link to="/collections/noivas" className="text-accent underline-offset-2 hover:underline">
+        <Link to="/collections/noivas" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
           vestidos de noiva
         </Link>{" "}
         nos modelos princesa, sereia e evasê,{" "}
-        <Link to="/collections/festa" className="text-accent underline-offset-2 hover:underline">
+        <Link to="/collections/festa" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
           aluguel de vestidos de festa longos para madrinha e formatura
         </Link>{" "}
         em várias cores e{" "}
-        <Link to="/collections/ternos" className="text-accent underline-offset-2 hover:underline">
+        <Link to="/collections/ternos" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
           aluguel de ternos para noivos e padrinhos
         </Link>
         . Também fazemos confecção sob medida, para quem quer um vestido exclusivo.

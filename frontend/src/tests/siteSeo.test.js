@@ -19,6 +19,8 @@ describe("SEO do site", () => {
     pages.forEach((page) => {
       expect(page.noindex).toBeUndefined();
       expect(page.description.length).toBeLessThanOrEqual(165);
+      // O Google corta títulos a partir de ~60 caracteres no resultado da busca.
+      expect(page.title.length).toBeLessThanOrEqual(60);
     });
   });
 

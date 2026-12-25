@@ -21,6 +21,9 @@ const Seo = ({ path }) => {
       <meta property="og:locale" content="pt_BR" />
       <meta property="og:image" content={OG_IMAGE} />
       <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/jpeg" />
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
   );

@@ -38,7 +38,7 @@ export const CATEGORY_CONTENT = {
     heading: "Aluguel de ternos em Pouso Alegre",
     intro:
       "Aluguel de ternos para noivos, padrinhos e eventos especiais na Iara Noivas, em Pouso Alegre, MG. Fale com a nossa equipe pelo WhatsApp para saber mais sobre os modelos.",
-    title: "Aluguel de Ternos para Casamento em Pouso Alegre, MG | Iara Noivas",
+    title: "Aluguel de Ternos em Pouso Alegre, MG | Iara Noivas",
     description:
       "Aluguel de ternos para noivos, padrinhos e eventos especiais em Pouso Alegre, MG. Conheça os modelos da Iara Noivas e agende seu atendimento pelo WhatsApp.",
   },
@@ -47,7 +47,7 @@ export const CATEGORY_CONTENT = {
     heading: "Aluguel de vestidos de festa, madrinha e formatura em Pouso Alegre",
     intro:
       "Aluguel de vestidos longos para madrinhas, mães de noiva, formandas e convidadas, em várias cores e modelos. Filtre por cor, modelo ou código e agende sua prova na Iara Noivas, em Pouso Alegre, MG.",
-    title: "Aluguel de Vestidos de Festa e Madrinha em Pouso Alegre | Iara Noivas",
+    title: "Aluguel de Vestidos de Festa em Pouso Alegre | Iara Noivas",
     description:
       "Aluguel de vestidos de festa longos para madrinha, mãe de noiva e formatura em Pouso Alegre, MG. Escolha por cor e modelo e agende sua prova pelo WhatsApp.",
   },
@@ -55,7 +55,7 @@ export const CATEGORY_CONTENT = {
 
 const STATIC_PAGES = {
   "/": {
-    title: "Iara Noivas | Vestidos de Noiva, Aluguel de Festa e Ternos em Pouso Alegre",
+    title: "Vestidos de Noiva, Aluguel de Festa e Ternos em Pouso Alegre",
     description:
       "Vestidos de noiva, aluguel de vestidos de festa e ternos e confecção sob medida em Pouso Alegre, MG, há mais de 20 anos. Agende sua prova pelo WhatsApp.",
   },
@@ -67,7 +67,7 @@ const STATIC_PAGES = {
   },
   "/about": {
     label: "Sobre",
-    title: "Sobre a Iara Noivas | Loja de Noivas em Pouso Alegre desde 2003",
+    title: "Sobre a Iara Noivas | Loja de Noivas em Pouso Alegre",
     description:
       "Conheça a história da Iara Noivas, loja de vestidos de noiva e festa em Pouso Alegre, MG, desde 2003, com confecção sob medida e atendimento personalizado.",
   },

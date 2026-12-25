@@ -132,9 +132,9 @@ const Sections = () => {
                       className="h-16 w-16 rounded-full object-cover"
                     />
                     <p className="mt-3 font-body text-sm italic text-ink/80">{testimonial.text}</p>
-                    <h4 className="mt-2 font-label text-xs uppercase tracking-wide text-ink">
+                    <p className="mt-2 font-label text-xs uppercase tracking-wide text-ink">
                       - {testimonial.name}
-                    </h4>
+                    </p>
                   </div>
                 ))}
               </Slider>
