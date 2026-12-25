@@ -46,7 +46,7 @@ describe("HomePage Component", () => {
 
     // 🔹 Aguarda a atualização do título da página
     await waitFor(() => {
-        expect(document.title).toBe("Iara Noivas | Vestidos de Noiva, Aluguel de Festa e Ternos em Pouso Alegre");
+        expect(document.title).toBe("Vestidos de Noiva, Aluguel de Festa e Ternos em Pouso Alegre");
     });
 
     // 🔹 Verifica a meta descrição

@@ -29,7 +29,7 @@ describe("AboutUs Page", () => {
     renderWithProviders(<AboutUs />);
   
     await waitFor(() => {
-      expect(document.title).toBe("Sobre a Iara Noivas | Loja de Noivas em Pouso Alegre desde 2003");
+      expect(document.title).toBe("Sobre a Iara Noivas | Loja de Noivas em Pouso Alegre");
     });
   
     await waitFor(() => {

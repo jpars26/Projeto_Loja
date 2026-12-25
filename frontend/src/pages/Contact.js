@@ -40,7 +40,8 @@ const Contact = () => {
             </section>
 
             {/* 🔹 Seção de Informações de Contato */}
-            <section ref={infoRef} className="mx-auto grid max-w-5xl grid-cols-1 gap-px bg-hairline px-4 py-12 sm:grid-cols-3 sm:px-6">
+            <section ref={infoRef} aria-labelledby="formas-de-contato" className="mx-auto grid max-w-5xl grid-cols-1 gap-px bg-hairline px-4 py-12 sm:grid-cols-3 sm:px-6">
+                <h2 id="formas-de-contato" className="sr-only">Formas de contato</h2>
                 {/* Card Telefone/WhatsApp */}
                 <a
                     href={buildWhatsAppUrl(STORE_PHONE_NUMBER, "Olá, gostaria de mais informações sobre os vestidos da Iara Noivas!")}
