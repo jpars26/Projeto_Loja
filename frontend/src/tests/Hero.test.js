@@ -21,6 +21,17 @@ describe("Hero Component", () => {
     expect(frame).not.toContainElement(screen.getByRole("heading", { level: 1 }));
   });
 
+  test("no computador oferece o vídeo em AV1 (mais leve) antes do VP9 e do MP4", () => {
+    renderHero();
+
+    const sources = [...screen.getByTestId("hero-section").querySelectorAll("video source")];
+    expect(sources.map((source) => source.getAttribute("type"))).toEqual([
+      'video/webm; codecs="av01.0.08M.08"',
+      'video/webm; codecs="vp9"',
+      "video/mp4",
+    ]);
+  });
+
   test("exibe o título com as palavras-chave, incluindo o aluguel", () => {
     renderHero();
 

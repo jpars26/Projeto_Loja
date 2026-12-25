@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import heroVideoLandscapeAv1 from "../assets/videos/videoCerto-av1.webm";
 import heroVideoLandscapeWebm from "../assets/videos/videoCerto.webm";
 import heroVideoPortraitMp4 from "../assets/videos/videoLoja-sem-texto.mp4";
 import { useParallax } from "../hooks/useParallax";
@@ -85,7 +86,10 @@ const Hero = () => {
                 <source src={heroVideoPortraitMp4} type="video/mp4" />
               ) : (
                 <>
-                  <source src={heroVideoLandscapeWebm} type="video/webm" />
+                  {/* AV1 tem a mesma qualidade com metade do tamanho; quem não
+                      decodifica AV1 (Safari em Macs antigos) cai no VP9. */}
+                  <source src={heroVideoLandscapeAv1} type='video/webm; codecs="av01.0.08M.08"' />
+                  <source src={heroVideoLandscapeWebm} type='video/webm; codecs="vp9"' />
                   <source src={heroVideoPortraitMp4} type="video/mp4" />
                 </>
               )}
